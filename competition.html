@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<!-- shell:head -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V9Q0XLTP7Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // Consent Mode: storage denied from the first hit until the visitor accepts cookies.
+  gtag('consent', 'default', { 'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied' });
+  gtag('js', new Date());
+  // gtag('config', ...) runs only once consent is granted (assets/site/site.js).
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<meta name="author" content="Nielsen &amp; Brown">
+<meta name="theme-color" content="#2C2C29">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site/site.css">
+<!-- /shell:head -->
+<!-- robots: noindex, follow -->
+<!--
+  BEFORE PUBLISHING: replace every [PLACEHOLDER] on this page (search for "[").
+  [PRIZE] what they win · [CLOSES] closing date and time · [DRAW] draw date
+  [CAMPAIGN] where the competition is running (event, post), used to label entries
+-->
+<title>Win [PRIZE] | Nielsen &amp; Brown</title>
+<meta name="description" content="Enter our free prize draw for the chance to win [PRIZE]. It takes 30 seconds. Closes [CLOSES].">
+<link rel="canonical" href="https://nielsenandbrown.com/competition">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nielsenandbrown.com/competition">
+<meta property="og:site_name" content="Nielsen &amp; Brown">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Win [PRIZE] with Nielsen &amp; Brown">
+<meta property="og:description" content="Enter our free prize draw. It takes 30 seconds. Closes [CLOSES].">
+<meta property="og:image" content="https://nielsenandbrown.com/assets/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nielsen &amp; Brown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Win [PRIZE] with Nielsen &amp; Brown">
+<meta name="twitter:description" content="Enter our free prize draw. It takes 30 seconds. Closes [CLOSES].">
+<meta name="twitter:image" content="https://nielsenandbrown.com/assets/og/home.png">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+<style>
+  .comp{display:grid;grid-template-columns:1fr minmax(0,460px);gap:56px;align-items:start}
+  .comp h1{font-size:clamp(36px,5vw,56px);margin-top:14px}
+  .comp h1 span{color:var(--action)}
+  .comp .lede{font-size:20px;color:var(--muted);margin-top:18px;max-width:520px}
+  .facts{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
+  .facts li{display:flex;gap:12px;font-size:17px;color:var(--charcoal)}
+  .facts li::before{content:"✓";color:var(--gold);font-weight:700}
+  .entry{display:grid;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:0 24px 48px -30px rgba(44,44,41,.35)}
+  .entry h2{font-size:24px}
+  .entry label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--muted)}
+  .entry input[type=text],.entry input[type=email]{font:inherit;font-size:16px;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--cream);color:var(--charcoal);width:100%}
+  .entry input:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .entry .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted)}
+  .entry .opt input{margin-top:3px;width:18px;height:18px;accent-color:var(--action);flex:none}
+  .entry .btn{border:0}
+  .entry .btn[disabled]{opacity:.7;cursor:wait}
+  .entry .small{font-size:13px;color:var(--muted)}
+  .entry .small a{color:var(--action)}
+  .form-error{color:#9B2C1F;font-size:14px;padding:10px 12px;background:#FBEDEA;border-left:3px solid #9B2C1F;border-radius:4px}
+  .hp-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+  .done{display:none;background:var(--charcoal);color:#D9D5C8;border-radius:14px;padding:32px 28px}
+  .done.visible{display:block}
+  .done h2{color:var(--cream);font-size:28px}
+  .done p{margin-top:10px;color:var(--muted-dark)}
+  .done .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .terms-box{max-width:820px}
+  .terms-box summary{cursor:pointer;font-weight:600;color:var(--charcoal);font-size:18px}
+  .terms-box ol{margin-top:14px;padding-left:22px;color:var(--muted);font-size:15px;display:grid;gap:8px}
+  @media (max-width:900px){.comp{grid-template-columns:1fr;gap:32px}}
+  @media (max-width:700px){
+    .comp .lede{font-size:18px}
+    .facts{margin-top:20px}
+    .entry{padding:20px}
+    .done .ctas .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<!-- shell:nav -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="nav-logo" href="/" aria-label="Nielsen &amp; Brown home"><img src="assets/brand/NB_Logo_Stacked_Charcoal.svg" alt="Nielsen &amp; Brown" width="90" height="44"></a>
+    <a class="btn btn-primary nav-cta" href="/#contact" data-ga="cta_nav_book" style="padding:10px 16px;font-size:15px">Book a call</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="/#fix">What we fix</a>
+      <a href="/how-we-work">How we work</a>
+      <a href="/pricing">Prices</a>
+      <a href="/founders">About us</a>
+      <a href="/faq">FAQs</a>
+      <a class="btn btn-primary" href="/#contact" data-ga="cta_nav_book">Book a call</a>
+    </nav>
+  </div>
+</header>
+<!-- /shell:nav -->
+
+<main id="main">
+
+  <section class="sec" id="enter" data-track style="padding-top:64px">
+    <div class="wrap comp">
+      <div>
+        <p class="eyebrow">Free prize draw</p>
+        <h1>Win <span>[PRIZE]</span>.</h1>
+        <p class="lede">Enter in 30 seconds. We'll pick a winner at random on [DRAW] and let them know by email.</p>
+        <ul class="facts">
+          <li>Free to enter, one entry each</li>
+          <li>Closes [CLOSES]</li>
+          <li>No sales call unless you ask for one</li>
+        </ul>
+      </div>
+
+      <div>
+        <form class="entry" id="contact-form" novalidate aria-label="Enter the prize draw">
+          <h2>Enter the draw</h2>
+          <label for="name">Name<input type="text" id="name" name="name" autocomplete="name" required></label>
+          <label for="email">Work email<input type="email" id="email" name="email" autocomplete="email" required></label>
+          <label for="company">Company<input type="text" id="company" name="company" autocomplete="organization" required></label>
+          <label for="role">Job title<input type="text" id="role" name="role" autocomplete="organization-title" required></label>
+          <label class="opt" for="optin"><input type="checkbox" id="optin" name="optin"><span>Send me the occasional practical AI tip from Nielsen &amp; Brown. Unsubscribe any time.</span></label>
+          <div class="hp-field" aria-hidden="true">
+            <label for="company_url">Leave this field empty<input type="text" id="company_url" name="company_url" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <button class="btn btn-primary form-submit" type="submit" data-ga="competition_submit_click">Enter the draw</button>
+          <p class="small">By entering you agree to the <a href="#terms">terms below</a>. We use your details to run the draw, and see our <a href="/privacy-policy">privacy policy</a> for the rest.</p>
+        </form>
+        <div class="done" id="form-success" role="alert" aria-live="polite">
+          <p class="eyebrow">You're in</p>
+          <h2>Good luck.</h2>
+          <p id="success-msg">We'll email the winner on [DRAW].</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="/" data-ga="cta_competition_home">See what we do</a>
+            <a class="btn btn-ghost" href="https://score.nielsenandbrown.com" data-ga="cta_competition_score">Free AI readiness score</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec paper" id="terms" data-track>
+    <div class="wrap">
+      <details class="terms-box">
+        <summary>Terms and conditions</summary>
+        <ol>
+          <li>The promoter is Nielsen &amp; Brown Ltd, registered in England and Wales, company number 15318367, Bartle House, Oxford Court, Manchester M2 3WQ.</li>
+          <li>The draw is open to UK residents aged 18 or over, entering on behalf of themselves or their business. Employees of Nielsen &amp; Brown and their immediate families can't enter.</li>
+          <li>Entry is free and no purchase is needed. One entry per person; extra entries are ignored.</li>
+          <li>The draw closes at [CLOSES]. Entries received after that won't count.</li>
+          <li>One winner will be picked at random from all valid entries on [DRAW].</li>
+          <li>The prize is [PRIZE]. There's no cash alternative, and the prize can't be transferred. We may swap it for one of equal or greater value if it becomes unavailable.</li>
+          <li>We'll contact the winner by the email address they entered within 7 days of the draw. If they don't reply within 14 days, we'll draw another winner.</li>
+          <li>We may share the winner's first name and company. If they'd rather we didn't, they can tell us.</li>
+          <li>We use entrants' details to run the draw and contact the winner. We only send marketing to entrants who tick the box to ask for it. See our <a href="/privacy-policy">privacy policy</a>.</li>
+          <li>The draw isn't connected with or endorsed by any social media platform.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<!-- shell:footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="/" aria-label="Nielsen &amp; Brown home"><img src="assets/brand/NB_Logo_Stacked_Cream.svg" alt="Nielsen &amp; Brown" width="107" height="52" loading="lazy"></a>
+        <p>AI strategy and delivery for UK businesses with 10 to 300 people. Based in Manchester.</p>
+      </div>
+      <div>
+        <h2>What we do</h2>
+        <ul>
+          <li><a href="/services/ai-strategy-and-roadmap">Strategy and roadmap</a></li>
+          <li><a href="/services/workflow-automation">Automation</a></li>
+          <li><a href="/services/team-enablement">Team training</a></li>
+          <li><a href="/services/governance-and-compliance">Governance and compliance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/founders">About us</a></li>
+          <li><a href="/how-we-work">How we work</a></li>
+          <li><a href="/results">Results</a></li>
+          <li><a href="/governance">How we keep AI safe</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/faq">FAQs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get started</h2>
+        <ul>
+          <li><a href="/#contact" data-ga="cta_footer_book">Book a call</a></li>
+          <li><a href="/pricing">Prices</a></li>
+          <li><a href="https://score.nielsenandbrown.com" data-ga="cta_footer_score">Free AI readiness score</a></li>
+          <li><a href="https://www.linkedin.com/company/nielsenandbrown/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Nielsen &amp; Brown Ltd. Registered in England and Wales, company number <b>15318367</b>. VAT number <b>525 7236 88</b>. Registered office: Bartle House, Oxford Court, Manchester M2 3WQ.</p>
+      <div class="foot-legal">
+        <a href="/privacy-policy">Privacy policy</a>
+        <a href="/cookie-policy">Cookie policy</a>
+        <button type="button" id="cookie-settings-link">Cookie settings</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="m-cta" id="m-cta">
+  <a class="btn btn-primary" href="/#contact" data-ga="cta_mobile_bar_book">Book a 30 minute call</a>
+  <a class="btn btn-ghost" href="https://score.nielsenandbrown.com" data-ga="cta_mobile_bar_score">Free score</a>
+</div>
+
+<div class="consent" id="cookie-consent" role="dialog" aria-live="polite" aria-label="Cookie notice">
+  <p>We use essential cookies to run this site, and analytics cookies to see how it's used. Analytics stay off until you accept. See our <a href="/cookie-policy">cookie policy</a>.</p>
+  <div class="consent-actions">
+    <button class="btn btn-ghost" id="consent-decline" type="button" style="border-color:var(--muted-dark);color:var(--cream)">Decline</button>
+    <button class="btn btn-primary" id="consent-accept" type="button">Accept</button>
+  </div>
+</div>
+<script src="assets/site/site.js"></script>
+<!-- /shell:footer -->
+
+<script>
+/* Competition entry: sent through the same EmailJS service and template as the
+   contact form, labelled so entries are easy to filter in the inbox. */
+(function(){
+  var CAMPAIGN = '[CAMPAIGN]';
+  var EMAILJS_SERVICE_ID  = 'service_aozn9e4';
+  var EMAILJS_TEMPLATE_ID = 'template_x5k0q58';
+  var EMAILJS_PUBLIC_KEY  = 'iG7oUlfEEQt7CJzHX';
+  function init(){ if (window.emailjs) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); }
+  if (window.emailjs) init(); else window.addEventListener('DOMContentLoaded', init);
+
+  var form = document.getElementById('contact-form'), success = document.getElementById('form-success');
+  var val = function(id){ return document.getElementById(id).value.trim(); };
+  function showError(msg){
+    var el = document.getElementById('form-error');
+    if (!el) {
+      el = document.createElement('p'); el.id = 'form-error'; el.className = 'form-error'; el.setAttribute('role', 'alert');
+      form.querySelector('.form-submit').before(el);
+    }
+    el.textContent = msg;
+  }
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    if (val('company_url')) return;   // honeypot: bots get nothing, and no event fires
+    var name = val('name'), email = val('email'), company = val('company'), role = val('role');
+    var optin = document.getElementById('optin').checked;
+    if (!name || !email || !company || !role) { showError('Please fill in all four boxes.'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('Please check your email address.'); return; }
+    var old = document.getElementById('form-error'); if (old) old.remove();
+
+    var btn = form.querySelector('.form-submit'), label = btn.textContent;
+    btn.textContent = 'Entering…'; btn.disabled = true;
+    var attrib = window.nbAttribution || null;
+    var params = {
+      from_name: name,
+      from_email: email,
+      company: company,
+      phone: 'Not provided',
+      message: 'COMPETITION ENTRY: ' + CAMPAIGN + '\n\nJob title: ' + role + '\nMarketing opt-in: ' + (optin ? 'Yes' : 'No'),
+      reply_to: email,
+      lead_source: 'Competition: ' + CAMPAIGN + (attrib ? ' (' + attrib.summary() + ')' : ''),
+      lead_campaign: attrib ? attrib.campaign() : 'Not set',
+      lead_account: attrib ? attrib.account() : 'Not set'
+    };
+    try {
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params);
+    } catch (err) {
+      console.error('EmailJS error:', err);
+      btn.textContent = label; btn.disabled = false;
+      showError('Something went wrong. Please try again in a moment.');
+      return;
+    }
+    // Only non-personal signals go to GA4.
+    window.nbTrack('competition_entry', { campaign: CAMPAIGN, marketing_optin: optin });
+    form.style.display = 'none';
+    success.classList.add('visible');
+    success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+})();
+</script>
+</body>
+</html>
