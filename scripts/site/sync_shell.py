@@ -53,6 +53,10 @@ for path in pages:
         if not pattern.search(doc):
             raise SystemExit(f'{os.path.relpath(path, ROOT)}: missing <!-- shell:{name} --> markers')
         doc = pattern.sub(lambda m: m.group(1) + '\n' + body + '\n' + m.group(2), doc)
+    # A page can opt out of search with <!-- robots: noindex --> anywhere in it.
+    m = re.search(r'<!-- robots: ([a-z, ]+) -->', doc)
+    if m:
+        doc = re.sub(r'<meta name="robots" content="[^"]*">', f'<meta name="robots" content="{m.group(1)}">', doc, count=1)
     doc = relative(doc, os.path.relpath(path, ROOT).count('/'))
     open(path, 'w', encoding='utf8').write(doc)
     print('synced', os.path.relpath(path, ROOT))
