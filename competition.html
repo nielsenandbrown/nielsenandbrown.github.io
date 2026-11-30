@@ -26,11 +26,6 @@
 <link rel="stylesheet" href="assets/site/site.css">
 <!-- /shell:head -->
 <!-- robots: noindex, follow -->
-<!--
-  BEFORE SHARING: replace [EVENT] (the event name, also used to label entries in
-  the inbox) and [CLOSES] (closing date and time, e.g. "5pm on Thursday 4 December
-  2026"). Search the page for "[EVENT]" and "[CLOSES]".
--->
 <title>Win AI training for your team | Nielsen &amp; Brown</title>
 <meta name="description" content="Enter our free prize draw. Five prizes, led by half a day of AI training for up to 12 of your team, worth £1,250. Takes 30 seconds.">
 <link rel="canonical" href="https://nielsenandbrown.com/competition">
@@ -133,8 +128,8 @@
           <li><span class="place">3rd to 5th</span><span>A bottle of fizz or a LEGO F1 car <small>(Williams, Aston Martin or McLaren)</small></span><span></span></li>
         </ul>
         <ul class="facts">
-          <li>Free to enter, one entry each</li>
-          <li>Five winners drawn the next working day, announced on LinkedIn</li>
+          <li>Free to enter, one entry each. Closes 11:59pm, Tuesday 1 December</li>
+          <li>Five winners drawn on Wednesday 2 December, announced on LinkedIn</li>
           <li>No sales call unless you ask for one</li>
         </ul>
       </div>
@@ -156,7 +151,7 @@
         <div class="done" id="form-success" role="alert" aria-live="polite">
           <p class="eyebrow">You're in</p>
           <h2>Good luck.</h2>
-          <p id="success-msg">We'll draw five winners the next working day after [EVENT], email them, and announce them on LinkedIn.</p>
+          <p id="success-msg">We'll draw five winners on Wednesday 2 December, email them, and announce them on LinkedIn.</p>
           <div class="ctas">
             <a class="btn btn-primary" href="/" data-ga="cta_competition_home">See what we do</a>
             <a class="btn btn-ghost" href="https://score.nielsenandbrown.com" data-ga="cta_competition_score">Free AI readiness score</a>
@@ -172,9 +167,9 @@
         <summary>Terms and conditions</summary>
         <ol>
           <li>The promoter is Nielsen &amp; Brown Ltd, registered in England and Wales, company number 15318367, Bartle House, Oxford Court, Manchester M2 3WQ.</li>
-          <li>The draw is run at [EVENT] and is open to UK residents aged 18 or over, entering on behalf of themselves or their business. Employees of Nielsen &amp; Brown and their immediate families can't enter.</li>
+          <li>The draw is run at Match, the GM Growth Hub event, and is open to UK residents aged 18 or over, entering on behalf of themselves or their business. Employees of Nielsen &amp; Brown and their immediate families can't enter.</li>
           <li>Entry is free and no purchase is needed. Enter on this page, or by leaving a business card in the bowl on our stand. One entry per person; extra entries are ignored.</li>
-          <li>The draw closes at [CLOSES]. Entries received after that won't count.</li>
+          <li>The draw closes at 11:59pm on Tuesday 1 December 2026. Entries received after that won't count.</li>
           <li>Five winners will be picked at random from all valid entries on the next working day after the draw closes. The first name drawn wins the first prize, the second wins the second prize, and the third, fourth and fifth each win a third prize.</li>
           <li>First prize: AI in Practice, a half-day team training session for up to 12 people at the winner's UK workplace, worth £1,250. It must be booked and delivered within 6 months of the draw, on a date we agree together.</li>
           <li>Second prize: AI Starting Point, a half-day session with us, worth £995. It must be booked and delivered within 6 months of the draw, on a date we agree together.</li>
@@ -259,7 +254,7 @@
 /* Competition entry: sent through the same EmailJS service and template as the
    contact form, labelled so entries are easy to filter in the inbox. */
 (function(){
-  var CAMPAIGN = '[EVENT]';
+  var CAMPAIGN = 'Match (GM Growth Hub)';
   var EMAILJS_SERVICE_ID  = 'service_aozn9e4';
   var EMAILJS_TEMPLATE_ID = 'template_x5k0q58';
   var EMAILJS_PUBLIC_KEY  = 'iG7oUlfEEQt7CJzHX';
