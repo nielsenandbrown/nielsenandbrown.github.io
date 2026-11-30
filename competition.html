@@ -27,26 +27,26 @@
 <!-- /shell:head -->
 <!-- robots: noindex, follow -->
 <!--
-  BEFORE PUBLISHING: replace every [PLACEHOLDER] on this page (search for "[").
-  [PRIZE] what they win · [CLOSES] closing date and time · [DRAW] draw date
-  [CAMPAIGN] where the competition is running (event, post), used to label entries
+  BEFORE SHARING: replace [EVENT] (the event name, also used to label entries in
+  the inbox) and [CLOSES] (closing date and time, e.g. "5pm on Thursday 4 December
+  2026"). Search the page for "[EVENT]" and "[CLOSES]".
 -->
-<title>Win [PRIZE] | Nielsen &amp; Brown</title>
-<meta name="description" content="Enter our free prize draw for the chance to win [PRIZE]. It takes 30 seconds. Closes [CLOSES].">
+<title>Win AI training for your team | Nielsen &amp; Brown</title>
+<meta name="description" content="Enter our free prize draw. Five prizes, led by half a day of AI training for up to 12 of your team, worth £1,250. Takes 30 seconds.">
 <link rel="canonical" href="https://nielsenandbrown.com/competition">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nielsenandbrown.com/competition">
 <meta property="og:site_name" content="Nielsen &amp; Brown">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Win [PRIZE] with Nielsen &amp; Brown">
-<meta property="og:description" content="Enter our free prize draw. It takes 30 seconds. Closes [CLOSES].">
+<meta property="og:title" content="Win AI training for your team, worth £1,250">
+<meta property="og:description" content="Free prize draw, five prizes. Enter in 30 seconds.">
 <meta property="og:image" content="https://nielsenandbrown.com/assets/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Nielsen &amp; Brown">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Win [PRIZE] with Nielsen &amp; Brown">
-<meta name="twitter:description" content="Enter our free prize draw. It takes 30 seconds. Closes [CLOSES].">
+<meta name="twitter:title" content="Win AI training for your team, worth £1,250">
+<meta name="twitter:description" content="Free prize draw, five prizes. Enter in 30 seconds.">
 <meta name="twitter:image" content="https://nielsenandbrown.com/assets/og/home.png">
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <style>
@@ -54,6 +54,12 @@
   .comp h1{font-size:clamp(36px,5vw,56px);margin-top:14px}
   .comp h1 span{color:var(--action)}
   .comp .lede{font-size:20px;color:var(--muted);margin-top:18px;max-width:520px}
+  .comp h1 span{color:var(--gold-text)}
+  .prizes{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--line)}
+  .prizes li{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--charcoal)}
+  .prizes .place{font-weight:700;color:var(--gold-text);white-space:nowrap}
+  .prizes .worth{font-weight:700;color:var(--charcoal)}
+  .prizes small{color:var(--muted);font-size:15px}
   .facts{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
   .facts li{display:flex;gap:12px;font-size:17px;color:var(--charcoal)}
   .facts li::before{content:"✓";color:var(--gold);font-weight:700}
@@ -78,8 +84,11 @@
   .terms-box{max-width:820px}
   .terms-box summary{cursor:pointer;font-weight:600;color:var(--charcoal);font-size:18px}
   .terms-box ol{margin-top:14px;padding-left:22px;color:var(--muted);font-size:15px;display:grid;gap:8px}
-  @media (max-width:900px){.comp{grid-template-columns:1fr;gap:32px}}
+  @media (max-width:900px){.comp{grid-template-columns:1fr;gap:32px}.info{display:contents}.headline{order:1}.form-col{order:2}.prizes{order:3;margin-top:0}.facts{order:4;margin-top:-8px}}
   @media (max-width:700px){
+    .prizes li{grid-template-columns:88px 1fr;font-size:16px}
+    .prizes .worth{grid-column:2;font-size:15px}
+    .prizes .worth:empty{display:none}
     .comp .lede{font-size:18px}
     .facts{margin-top:20px}
     .entry{padding:20px}
@@ -112,18 +121,25 @@
 
   <section class="sec" id="enter" data-track style="padding-top:64px">
     <div class="wrap comp">
-      <div>
-        <p class="eyebrow">Free prize draw</p>
-        <h1>Win <span>[PRIZE]</span>.</h1>
-        <p class="lede">Enter in 30 seconds. We'll pick a winner at random on [DRAW] and let them know by email.</p>
+      <div class="info">
+        <div class="headline">
+        <p class="eyebrow">Prize draw · 5 prizes</p>
+        <h1>Win AI training for your team. <span>Worth £1,250.</span></h1>
+        <p class="lede">Half a day on site for up to 12 of your colleagues. Win it, then take it back to the office.</p>
+        </div>
+        <ul class="prizes" aria-label="Prizes">
+          <li><span class="place">1st</span><span>AI in Practice, team training</span><span class="worth">£1,250</span></li>
+          <li><span class="place">2nd</span><span>AI Starting Point, half a day with us</span><span class="worth">£995</span></li>
+          <li><span class="place">3rd to 5th</span><span>A bottle of fizz or a LEGO F1 car <small>(Williams, Aston Martin or McLaren)</small></span><span></span></li>
+        </ul>
         <ul class="facts">
           <li>Free to enter, one entry each</li>
-          <li>Closes [CLOSES]</li>
+          <li>Five winners drawn the next working day, announced on LinkedIn</li>
           <li>No sales call unless you ask for one</li>
         </ul>
       </div>
 
-      <div>
+      <div class="form-col">
         <form class="entry" id="contact-form" novalidate aria-label="Enter the prize draw">
           <h2>Enter the draw</h2>
           <label for="name">Name<input type="text" id="name" name="name" autocomplete="name" required></label>
@@ -140,7 +156,7 @@
         <div class="done" id="form-success" role="alert" aria-live="polite">
           <p class="eyebrow">You're in</p>
           <h2>Good luck.</h2>
-          <p id="success-msg">We'll email the winner on [DRAW].</p>
+          <p id="success-msg">We'll draw five winners the next working day after [EVENT], email them, and announce them on LinkedIn.</p>
           <div class="ctas">
             <a class="btn btn-primary" href="/" data-ga="cta_competition_home">See what we do</a>
             <a class="btn btn-ghost" href="https://score.nielsenandbrown.com" data-ga="cta_competition_score">Free AI readiness score</a>
@@ -156,14 +172,17 @@
         <summary>Terms and conditions</summary>
         <ol>
           <li>The promoter is Nielsen &amp; Brown Ltd, registered in England and Wales, company number 15318367, Bartle House, Oxford Court, Manchester M2 3WQ.</li>
-          <li>The draw is open to UK residents aged 18 or over, entering on behalf of themselves or their business. Employees of Nielsen &amp; Brown and their immediate families can't enter.</li>
-          <li>Entry is free and no purchase is needed. One entry per person; extra entries are ignored.</li>
+          <li>The draw is run at [EVENT] and is open to UK residents aged 18 or over, entering on behalf of themselves or their business. Employees of Nielsen &amp; Brown and their immediate families can't enter.</li>
+          <li>Entry is free and no purchase is needed. Enter on this page, or by leaving a business card in the bowl on our stand. One entry per person; extra entries are ignored.</li>
           <li>The draw closes at [CLOSES]. Entries received after that won't count.</li>
-          <li>One winner will be picked at random from all valid entries on [DRAW].</li>
-          <li>The prize is [PRIZE]. There's no cash alternative, and the prize can't be transferred. We may swap it for one of equal or greater value if it becomes unavailable.</li>
-          <li>We'll contact the winner by the email address they entered within 7 days of the draw. If they don't reply within 14 days, we'll draw another winner.</li>
-          <li>We may share the winner's first name and company. If they'd rather we didn't, they can tell us.</li>
-          <li>We use entrants' details to run the draw and contact the winner. We only send marketing to entrants who tick the box to ask for it. See our <a href="/privacy-policy">privacy policy</a>.</li>
+          <li>Five winners will be picked at random from all valid entries on the next working day after the draw closes. The first name drawn wins the first prize, the second wins the second prize, and the third, fourth and fifth each win a third prize.</li>
+          <li>First prize: AI in Practice, a half-day team training session for up to 12 people at the winner's UK workplace, worth £1,250. It must be booked and delivered within 6 months of the draw, on a date we agree together.</li>
+          <li>Second prize: AI Starting Point, a half-day session with us, worth £995. It must be booked and delivered within 6 months of the draw, on a date we agree together.</li>
+          <li>Third prizes: each winner chooses a bottle of sparkling wine or a LEGO F1 car (Williams, Aston Martin or McLaren), subject to availability. LEGO is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this draw.</li>
+          <li>There's no cash alternative and prizes can't be transferred. If a prize becomes unavailable, we may swap it for one of equal or greater value.</li>
+          <li>We'll contact winners by the email address they entered (or the one on their business card) within 7 days of the draw. If a winner doesn't reply within 14 days, we'll draw another.</li>
+          <li>We'll announce the winners' names and companies on LinkedIn. If a winner would rather we didn't, they can tell us.</li>
+          <li>We use entrants' details to run the draw and contact the winners. We only send marketing to entrants who tick the box to ask for it. See our <a href="/privacy-policy">privacy policy</a>.</li>
           <li>The draw isn't connected with or endorsed by any social media platform.</li>
         </ol>
       </details>
@@ -240,7 +259,7 @@
 /* Competition entry: sent through the same EmailJS service and template as the
    contact form, labelled so entries are easy to filter in the inbox. */
 (function(){
-  var CAMPAIGN = '[CAMPAIGN]';
+  var CAMPAIGN = '[EVENT]';
   var EMAILJS_SERVICE_ID  = 'service_aozn9e4';
   var EMAILJS_TEMPLATE_ID = 'template_x5k0q58';
   var EMAILJS_PUBLIC_KEY  = 'iG7oUlfEEQt7CJzHX';
